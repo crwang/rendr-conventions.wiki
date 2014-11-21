@@ -1,1 +1,5 @@
-Welcome to the rendr-conventions wiki!
+Welcome to the rendr-conventions 
+
+## How-tos
+
+[[Integrate backfire/firebase into Rendr|Integrating-Backfire-Firebase-into-Rendr]]
