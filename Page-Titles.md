@@ -1,0 +1,29 @@
+These should be set in the controller.  In the controller the code should be:
+
+    this.app.set('title', 'my title here');
+
+__layout.hbs contains the following code to help add in the code.
+
+    {{#appData.title}}
+    <title>{{this}}</title>
+    {{else}}
+    <title>Default here</title>
+    {{/appData.title}}
+
+Then, in our app/views/base_page.js view, which our page views inherit from, we have:
+
+    initialize: function() {
+        BaseView.prototype.initialize.call();
+        this.events = _.extend({}, this.events, BaseView.prototype.events, this.events);
+        var isServer = typeof window === 'undefined';
+
+        if (!isServer) {
+            ...
+            this.app.on('change:title', function(app, title) {
+                document.title = title;
+            });
+            ...
+        }
+    },
+
+which helps update the page title on the client-side.
