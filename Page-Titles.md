@@ -12,18 +12,39 @@ __layout.hbs contains the following code to help add in the code.
 
 Then, in our app/views/base_page.js view, which our page views inherit from, we have:
 
-    initialize: function() {
-        BaseView.prototype.initialize.call();
-        this.events = _.extend({}, this.events, BaseView.prototype.events, this.events);
-        var isServer = typeof window === 'undefined';
 
-        if (!isServer) {
-            ...
-            this.app.on('change:title', function(app, title) {
-                document.title = title;
-            });
-            ...
+    var BaseView = require('./base'),
+        _ = require('underscore'),
+        Handlebars = require('handlebars');
+
+    // Create a base view, for adding common extensions to our
+    // application's views.
+    module.exports = BaseView.extend({
+        initialize: function() {
+            BaseView.prototype.initialize.call();
+            this.events = _.extend({}, this.events, BaseView.prototype.events, this.events);
+
+            var isServer = typeof window === 'undefined';
+
+            if (!isServer) {
+                this.app.on('change:title', function(app, title) {
+                    document.title = title;
+                });
+            }
+        },
+        postRender: function() {
+            BaseView.prototype.postRender.apply(this);
         }
-    },
+    });
 
 which helps update the page title on the client-side.
+
+Then, our page view must inherit from the base_page.js.  For example an app/views/employees/index.js could be:
+
+    var BaseView = require('../base_page');
+
+    module.exports = BaseView.extend({
+        className: 'employees_index_view'
+    });
+
+    module.exports.id = 'employees/index';
