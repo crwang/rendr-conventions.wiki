@@ -1,6 +1,10 @@
+## Page Title Set in the Controller
+
 These should be set in the controller.  In the controller the code should be:
 
     this.app.set('title', 'my title here');
+
+## Layout contains the place holder for the title
 
 __layout.hbs contains the following code to help add in the code.
 
@@ -10,8 +14,9 @@ __layout.hbs contains the following code to help add in the code.
     <title>Default here</title>
     {{/appData.title}}
 
-Then, in our app/views/base_page.js view, which our page views inherit from, we have:
+## Base page view will change on the client side when the title changes
 
+Then, in our app/views/base_page.js view, which our page views inherit from, we have:
 
     var BaseView = require('./base'),
         _ = require('underscore'),
@@ -38,6 +43,8 @@ Then, in our app/views/base_page.js view, which our page views inherit from, we 
     });
 
 which helps update the page title on the client-side.
+
+## Current page inherits from the base page
 
 Then, our page view must inherit from the base_page.js.  For example an app/views/employees/index.js could be:
 
